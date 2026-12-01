@@ -78,9 +78,8 @@ const component = computed(() => {
     </Card>
 
     <Card
-      class="flex-1 min-h-0"
+      class="flex-1 min-h-0 flex flex-col h-full"
       :pt="{
-        root: { style: 'display: flex; flex-direction: column; height: 100%;' },
         body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
         content: { class: 'flex-1 flex flex-col overflow-hidden min-h-0' },
       }"

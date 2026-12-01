@@ -94,8 +94,8 @@ const handleAdd = async () => {
 </script>
 
 <template>
-  <div class="border border-surface-700 rounded p-3 space-y-2">
-    <h4 class="text-sm font-semibold">Add Extraction Rule</h4>
+  <div class="border border-line-subtle rounded p-3 space-y-2">
+    <h4 class="text-caption font-bold">Add Extraction Rule</h4>
     <div class="flex gap-3 items-center">
       <Select
         v-model="selectedKind"

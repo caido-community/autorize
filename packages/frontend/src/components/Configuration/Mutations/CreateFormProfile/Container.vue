@@ -122,8 +122,8 @@ const handleAdd = async () => {
 </script>
 
 <template>
-  <div class="border border-surface-700 rounded p-3 space-y-2">
-    <h4 class="text-sm font-semibold">Add Mutation</h4>
+  <div class="border border-line-subtle rounded p-3 space-y-2">
+    <h4 class="text-caption font-bold">Add Mutation</h4>
     <div class="flex gap-3 items-center">
       <Select
         v-model="newMutation.kind"
@@ -183,7 +183,7 @@ const handleAdd = async () => {
           :disabled="isPluginEnabled"
           binary
         />
-        <label class="text-sm">Regex</label>
+        <label class="text-caption">Regex</label>
       </div>
       <Button
         icon="fas fa-plus"

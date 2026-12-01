@@ -80,7 +80,7 @@ export const useTemplatesStore = defineStore("templates", () => {
         data.splice(0, data.length, ...result.value);
         break;
       case "Error":
-        console.error(result.error);
+        sdk.log.error(result.error);
         break;
     }
   };

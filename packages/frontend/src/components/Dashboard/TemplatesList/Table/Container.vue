@@ -104,11 +104,11 @@ const tableMinWidth = computed(() => {
         class="w-full border-spacing-0 border-separate table-fixed"
         :style="{ minWidth: `${tableMinWidth}px` }"
       >
-        <thead class="bg-surface-900">
-          <tr class="bg-surface-800/50 text-surface-0/50">
+        <thead class="bg-surface-page">
+          <tr class="bg-surface-raised/50 text-fg-muted">
             <th
               v-if="showCheckboxes"
-              class="font-semibold dark:font-normal leading-[normal] overflow-hidden whitespace-nowrap text-center border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+              class="font-regular overflow-hidden whitespace-nowrap text-center border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
               :style="{ width: columnWidths.checkbox }"
             >
               <Checkbox
@@ -119,83 +119,86 @@ const tableMinWidth = computed(() => {
               />
             </th>
             <th
-              class="font-semibold dark:font-normal leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2 cursor-pointer hover:bg-surface-700/50"
+              class="font-regular overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2 cursor-pointer hover:bg-surface-hover"
               :style="{ width: columnWidths.id }"
               @click="toggleSort('id')"
             >
               <span class="flex items-center gap-2">
                 ID
-                <i :class="getSortIcon('id')" class="text-xs" />
+                <i :class="getSortIcon('id')" class="text-caption" />
               </span>
             </th>
             <th
-              class="font-semibold dark:font-normal leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2 cursor-pointer hover:bg-surface-700/50"
+              class="font-regular overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2 cursor-pointer hover:bg-surface-hover"
               :style="{ width: columnWidths.method }"
               @click="toggleSort('method')"
             >
               <span class="flex items-center gap-2">
                 Method
-                <i :class="getSortIcon('method')" class="text-xs" />
+                <i :class="getSortIcon('method')" class="text-caption" />
               </span>
             </th>
             <th
               v-if="configStore.data?.ui?.showFullURL"
-              class="font-semibold dark:font-normal leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2 cursor-pointer hover:bg-surface-700/50"
+              class="font-regular overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2 cursor-pointer hover:bg-surface-hover"
               :style="{ width: columnWidths.host }"
               @click="toggleSort('host')"
             >
               <span class="flex items-center gap-2">
                 Host
-                <i :class="getSortIcon('host')" class="text-xs" />
+                <i :class="getSortIcon('host')" class="text-caption" />
               </span>
             </th>
             <th
-              class="font-semibold dark:font-normal leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2 cursor-pointer hover:bg-surface-700/50"
+              class="font-regular overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2 cursor-pointer hover:bg-surface-hover"
               :style="{ width: columnWidths.path }"
               @click="toggleSort('path')"
             >
               <span class="flex items-center gap-2">
                 Path
-                <i :class="getSortIcon('path')" class="text-xs" />
+                <i :class="getSortIcon('path')" class="text-caption" />
               </span>
             </th>
             <th
               v-if="!configStore.data?.ui?.showOnlyLengths"
-              class="font-semibold dark:font-normal leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2 cursor-pointer hover:bg-surface-700/50"
+              class="font-regular overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2 cursor-pointer hover:bg-surface-hover"
               :style="{ width: columnWidths.code }"
               @click="toggleSort('baselineCode')"
             >
               <span class="flex items-center gap-2">
                 Orig. Code
-                <i :class="getSortIcon('baselineCode')" class="text-xs" />
+                <i :class="getSortIcon('baselineCode')" class="text-caption" />
               </span>
             </th>
             <th
-              class="font-semibold dark:font-normal leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2 cursor-pointer hover:bg-surface-700/50"
+              class="font-regular overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2 cursor-pointer hover:bg-surface-hover"
               :style="{ width: columnWidths.length }"
               @click="toggleSort('baselineLength')"
             >
               <span class="flex items-center gap-2">
                 Orig. Len
-                <i :class="getSortIcon('baselineLength')" class="text-xs" />
+                <i
+                  :class="getSortIcon('baselineLength')"
+                  class="text-caption"
+                />
               </span>
             </th>
             <th
               v-for="column in codeAndLengthColumns"
               :key="column.field"
-              class="font-semibold dark:font-normal leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2 cursor-pointer hover:bg-surface-700/50"
+              class="font-regular overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2 cursor-pointer hover:bg-surface-hover"
               :style="{ width: columnWidths.dynamic }"
               @click="toggleSort(column.field)"
             >
               <span class="flex items-center gap-2">
                 {{ column.header }}
-                <i :class="getSortIcon(column.field)" class="text-xs" />
+                <i :class="getSortIcon(column.field)" class="text-caption" />
               </span>
             </th>
             <th
               v-for="column in accessColumns"
               :key="column.field"
-              class="font-semibold dark:font-normal leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+              class="font-regular overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
               :style="{ width: columnWidths.dynamic }"
             >
               {{ column.header }}
@@ -206,7 +209,7 @@ const tableMinWidth = computed(() => {
     </div>
     <DynamicScroller
       :key="store.projectID"
-      class="flex-1 bg-surface-800"
+      class="flex-1 bg-surface-raised"
       :style="{
         minWidth: `${tableMinWidth}px`,
         overflowX: 'visible',
@@ -218,21 +221,21 @@ const tableMinWidth = computed(() => {
     >
       <template #default="{ item, index }">
         <table
-          class="w-full border-spacing-0 border-separate table-fixed h-[30px]"
+          class="w-full border-spacing-0 border-separate table-fixed h-7.5"
           :style="{ minWidth: `${tableMinWidth}px` }"
         >
-          <tbody class="bg-surface-800">
+          <tbody class="bg-surface-raised">
             <tr
               :class="[
-                'cursor-pointer text-white/80',
+                'cursor-pointer text-fg-default',
                 {
-                  'bg-highlight': selectedTemplate?.id === item.id,
-                  'bg-surface-800':
+                  'bg-surface-selected': selectedTemplate?.id === item.id,
+                  'bg-surface-raised':
                     index % 2 === 0 && selectedTemplate?.id !== item.id,
-                  'bg-surface-900':
+                  'bg-surface-page':
                     index % 2 === 1 && selectedTemplate?.id !== item.id,
-                  'hover:bg-surface-700/50': selectedTemplate?.id !== item.id,
-                  'scanning-row': isTemplateScanning(item.id),
+                  'hover:bg-surface-hover': selectedTemplate?.id !== item.id,
+                  'autorize-scanning-row': isTemplateScanning(item.id),
                 },
               ]"
               @mousedown="onRowClick($event, item)"
@@ -240,7 +243,7 @@ const tableMinWidth = computed(() => {
             >
               <td
                 v-if="showCheckboxes"
-                class="leading-[normal] overflow-hidden whitespace-nowrap text-center border-0 py-[0.375rem] px-2"
+                class="overflow-hidden whitespace-nowrap text-center border-0 py-1.25 px-2"
                 :style="{ width: columnWidths.checkbox }"
               >
                 <Checkbox
@@ -250,20 +253,20 @@ const tableMinWidth = computed(() => {
                 />
               </td>
               <td
-                class="leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-[0.375rem] px-2"
+                class="overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-1.25 px-2"
                 :style="{ width: columnWidths.id }"
               >
                 {{ item.id }}
               </td>
               <td
-                class="leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-[0.375rem] px-2"
+                class="overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-1.25 px-2"
                 :style="{ width: columnWidths.method }"
               >
                 {{ item.request.method }}
               </td>
               <td
                 v-if="configStore.data?.ui?.showFullURL"
-                class="leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-[0.375rem] px-2"
+                class="overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-1.25 px-2"
                 :style="{ width: columnWidths.host }"
               >
                 {{ parseURL(item.request.url).host }}
@@ -273,14 +276,14 @@ const tableMinWidth = computed(() => {
                   value: parseURL(item.request.url).pathWithQuery,
                   showDelay: 500,
                 }"
-                class="leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-[0.375rem] px-2"
+                class="overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-1.25 px-2"
                 :style="{ width: columnWidths.path }"
               >
                 {{ parseURL(item.request.url).pathWithQuery }}
               </td>
               <td
                 v-if="!configStore.data?.ui?.showOnlyLengths"
-                class="leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-[0.375rem] px-2"
+                class="overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-1.25 px-2"
                 :style="{
                   color: getStatusCodeColor(getBaselineCode(item)),
                   width: columnWidths.code,
@@ -289,7 +292,7 @@ const tableMinWidth = computed(() => {
                 {{ getBaselineCode(item) ?? "-" }}
               </td>
               <td
-                class="leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-[0.375rem] px-2"
+                class="overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-1.25 px-2"
                 :style="{ width: columnWidths.length }"
               >
                 {{ getBaselineRespLen(item) ?? "-" }}
@@ -297,7 +300,7 @@ const tableMinWidth = computed(() => {
               <td
                 v-for="column in codeAndLengthColumns"
                 :key="column.field"
-                class="leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-[0.375rem] px-2"
+                class="overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-1.25 px-2"
                 :style="{
                   color: column.colorGetter?.(item),
                   width: columnWidths.dynamic,
@@ -308,7 +311,7 @@ const tableMinWidth = computed(() => {
               <td
                 v-for="column in accessColumns"
                 :key="column.field"
-                class="leading-[normal] text-ellipsis whitespace-nowrap border-0 h-full"
+                class="text-ellipsis whitespace-nowrap border-0 h-full"
                 :style="{
                   backgroundColor: column.colorGetter?.(item),
                   padding: '0.25rem 0',
@@ -327,26 +330,3 @@ const tableMinWidth = computed(() => {
   </div>
   <RowContextMenu ref="contextMenu" />
 </template>
-
-<style>
-.scanning-row {
-  background: linear-gradient(
-    90deg,
-    rgba(from var(--c-bg-secondary) r g b / 0.2) 0%,
-    rgba(from var(--c-bg-secondary) r g b / 0.05) 100%
-  );
-  border-left: 3px solid #22c55e;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.8;
-  }
-}
-</style>

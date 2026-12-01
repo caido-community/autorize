@@ -164,15 +164,15 @@ const reAuthingLabel = computed({
     <template #content>
       <div class="space-y-4">
         <div class="flex-1">
-          <h3 class="text-md font-semibold">UI Settings</h3>
-          <p class="text-sm text-surface-400">
+          <h3 class="text-body font-bold">UI Settings</h3>
+          <p class="text-caption text-fg-muted">
             Configure UI settings for the plugin
           </p>
         </div>
         <div class="flex items-center justify-between">
           <div>
-            <label class="text-sm font-medium">Show Only Lengths</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Show Only Lengths</label>
+            <p class="text-caption text-fg-muted">
               Display only response lengths in results table
             </p>
           </div>
@@ -180,16 +180,16 @@ const reAuthingLabel = computed({
         </div>
         <div class="flex items-center justify-between">
           <div>
-            <label class="text-sm font-medium">Show Full URL</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Show Full URL</label>
+            <p class="text-caption text-fg-muted">
               Display full URLs instead of just paths in results table
             </p>
           </div>
           <ToggleSwitch v-model="showFullURL" />
         </div>
-        <div class="border-t border-surface-700 pt-4">
-          <h4 class="text-sm font-semibold mb-1">Editors Layout</h4>
-          <p class="text-sm text-surface-400 mb-3">
+        <div class="border-t border-line-subtle pt-4">
+          <h4 class="text-caption font-bold mb-1">Editors Layout</h4>
+          <p class="text-caption text-fg-muted mb-3">
             Choose how request and response editors are displayed. We recommend
             using "Tabs" for better readability.
           </p>
@@ -201,17 +201,19 @@ const reAuthingLabel = computed({
             :allow-empty="false"
           />
         </div>
-        <div class="border-t border-surface-700 pt-4">
-          <h4 class="text-sm font-semibold">Access State Labels</h4>
-          <p class="text-sm text-surface-400 mb-4">
+        <div class="border-t border-line-subtle pt-4">
+          <h4 class="text-caption font-bold">Access State Labels</h4>
+          <p class="text-caption text-fg-muted mb-4">
             Customize labels for access states (1-14 characters). In other
             tools, this is often set to "Enforced" and "Bypassed".
           </p>
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-4">
               <div class="flex-1">
-                <label class="text-sm font-medium block mb-1">Authorized</label>
-                <p class="text-xs text-surface-400">
+                <label class="text-caption font-medium block mb-1"
+                  >Authorized</label
+                >
+                <p class="text-caption text-fg-muted">
                   Status shown when server accepted the request
                 </p>
               </div>
@@ -224,10 +226,10 @@ const reAuthingLabel = computed({
             </div>
             <div class="flex items-start justify-between gap-4">
               <div class="flex-1">
-                <label class="text-sm font-medium block mb-1"
+                <label class="text-caption font-medium block mb-1"
                   >Unauthorized</label
                 >
-                <p class="text-xs text-surface-400">
+                <p class="text-caption text-fg-muted">
                   Status shown when server blocked the request
                 </p>
               </div>
@@ -240,8 +242,10 @@ const reAuthingLabel = computed({
             </div>
             <div class="flex items-start justify-between gap-4">
               <div class="flex-1">
-                <label class="text-sm font-medium block mb-1">Uncertain</label>
-                <p class="text-xs text-surface-400">
+                <label class="text-caption font-medium block mb-1"
+                  >Uncertain</label
+                >
+                <p class="text-caption text-fg-muted">
                   Status shown when access state cannot be determined
                 </p>
               </div>
@@ -254,10 +258,10 @@ const reAuthingLabel = computed({
             </div>
             <div class="flex items-start justify-between gap-4">
               <div class="flex-1">
-                <label class="text-sm font-medium block mb-1"
+                <label class="text-caption font-medium block mb-1"
                   >Re-auth Failed</label
                 >
-                <p class="text-xs text-surface-400">
+                <p class="text-caption text-fg-muted">
                   Status shown when session expired and re-auth failed
                 </p>
               </div>
@@ -270,8 +274,10 @@ const reAuthingLabel = computed({
             </div>
             <div class="flex items-start justify-between gap-4">
               <div class="flex-1">
-                <label class="text-sm font-medium block mb-1">Re-authing</label>
-                <p class="text-xs text-surface-400">
+                <label class="text-caption font-medium block mb-1"
+                  >Re-authing</label
+                >
+                <p class="text-caption text-fg-muted">
                   Status shown while re-authentication is in progress
                 </p>
               </div>

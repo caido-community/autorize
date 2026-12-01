@@ -10,9 +10,9 @@ import Card from "primevue/card";
     <template #content>
       <div class="flex flex-col justify-center items-center h-full">
         <i
-          class="fas fa-file-archive text-4xl text-gray-600 mb-3 grayscale invert opacity-35"
+          class="fas fa-file-archive icon-message text-fg-muted mb-3 opacity-35"
         ></i>
-        <span class="text-gray-400">Response too large to display</span>
+        <span class="text-fg-muted">Response too large to display</span>
       </div>
     </template>
   </Card>

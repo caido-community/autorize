@@ -15,6 +15,7 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
     <Card
       class="h-fit"
       :pt="{
+        header: { class: 'border-b-0!' },
         body: { class: 'h-fit p-0 flex flex-col' },
         content: { class: 'h-fit flex flex-col' },
       }"
@@ -22,12 +23,15 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
       <template #header>
         <div class="flex items-center justify-between">
           <div class="p-4">
-            <h2 class="text-lg font-semibold">Configuration</h2>
-            <p class="text-sm text-gray-400">
+            <h2 class="text-heading font-bold">Configuration</h2>
+            <p class="text-caption text-fg-muted">
               Configure how the plugin behaves to suit your needs
             </p>
           </div>
-          <div v-if="isPluginEnabled" class="text-sm text-secondary-400 px-4">
+          <div
+            v-if="isPluginEnabled"
+            class="text-caption text-fg-secondary px-4"
+          >
             <i class="fas fa-lock mr-1" />
             Some parts of the configuration are read-only while monitoring is
             active.

@@ -105,16 +105,16 @@ const handleRemove = (index: number) => {
     striped-rows
     class="h-full"
     :pt="{
-      root: { class: 'border border-surface-700 rounded' },
+      root: { class: 'border border-line-subtle rounded' },
       table: { class: 'w-full table-fixed' },
     }"
   >
-    <Column field="kind" header="Type" style="width: 15%">
+    <Column field="kind" header="Type" class="w-3/20">
       <template #body="{ data }">
         {{ data.kind }}
       </template>
     </Column>
-    <Column header="Field" style="width: 30%">
+    <Column header="Field" class="w-3/10">
       <template #body="{ data, index }">
         <InputText
           v-if="isEditing(index)"
@@ -132,7 +132,7 @@ const handleRemove = (index: number) => {
         </span>
       </template>
     </Column>
-    <Column header="Env Variable" style="width: 30%">
+    <Column header="Env Variable" class="w-3/10">
       <template #body="{ data, index }">
         <InputText
           v-if="isEditing(index)"
@@ -144,7 +144,7 @@ const handleRemove = (index: number) => {
         <HighlightedValue v-else :value="`{{ ${data.envVar} }}`" />
       </template>
     </Column>
-    <Column header="Actions" style="width: 10%">
+    <Column header="Actions" class="w-1/10">
       <template #body="{ index }">
         <Button
           :icon="isEditing(index) ? 'fas fa-check' : 'fas fa-pencil'"
@@ -165,7 +165,7 @@ const handleRemove = (index: number) => {
       </template>
     </Column>
     <template #empty>
-      <div class="text-center py-4 text-surface-400">
+      <div class="text-center py-4 text-fg-muted">
         No extraction rules configured. Add one below.
       </div>
     </template>

@@ -183,8 +183,8 @@ const handleToggleProfile = async (enabled: boolean) => {
     <template #content>
       <div class="flex justify-between items-start mb-4">
         <div class="flex-1">
-          <h3 class="text-md font-semibold">Request Mutations</h3>
-          <p class="text-sm text-surface-400">
+          <h3 class="text-body font-bold">Request Mutations</h3>
+          <p class="text-caption text-fg-muted">
             {{ getTypeDescription() }}
           </p>
         </div>

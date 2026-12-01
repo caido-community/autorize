@@ -294,10 +294,7 @@ function applyProfileMutations(
   return forge.build();
 }
 
-function applyProfileMutation(
-  forge: ReturnType<typeof HttpForge.create>,
-  mutation: ProfileMutation,
-) {
+function applyProfileMutation(forge: HttpForge, mutation: ProfileMutation) {
   switch (mutation.kind) {
     case "HeaderAdd":
       return forge.addHeader(
@@ -351,10 +348,7 @@ function applyProfileMutation(
   }
 }
 
-function applyMutation(
-  forge: ReturnType<typeof HttpForge.create>,
-  mutation: Mutation,
-) {
+function applyMutation(forge: HttpForge, mutation: Mutation) {
   switch (mutation.kind) {
     case "HeaderAdd":
       return forge.addHeader(
