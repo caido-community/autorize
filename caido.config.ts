@@ -9,7 +9,7 @@ export default defineConfig({
   id,
   name: "Autorize",
   description: "Automated authorization testing",
-  version: "1.2.2",
+  version: "1.3.0",
   author: {
     name: "Caido Labs Inc.",
     email: "dev@caido.io",
