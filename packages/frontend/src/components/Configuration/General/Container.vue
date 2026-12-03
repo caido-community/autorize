@@ -39,16 +39,16 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
     <template #content>
       <div class="space-y-4">
         <div class="flex-1">
-          <h3 class="text-md font-semibold">General Settings</h3>
-          <p class="text-sm text-surface-400">
+          <h3 class="text-body font-bold">General Settings</h3>
+          <p class="text-caption text-fg-muted">
             Configure general settings for the plugin
           </p>
         </div>
 
         <div class="flex items-center justify-between">
           <div>
-            <label class="text-sm font-medium">Test No Auth</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Test No Auth</label>
+            <p class="text-caption text-fg-muted">
               Test requests without any authorization headers
             </p>
           </div>
@@ -57,8 +57,8 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
 
         <div class="flex items-center justify-between">
           <div>
-            <label class="text-sm font-medium">Debug Mode</label>
-            <p class="text-sm text-surface-400">Enable detailed logging</p>
+            <label class="text-caption font-medium">Debug Mode</label>
+            <p class="text-caption text-fg-muted">Enable detailed logging</p>
           </div>
           <ToggleSwitch v-model="debugMode" />
         </div>

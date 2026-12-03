@@ -119,16 +119,16 @@ const onValueBlur = (index: number, event: FocusEvent) => {
     striped-rows
     class="h-full"
     :pt="{
-      root: { class: 'border border-surface-700 rounded' },
+      root: { class: 'border border-line-subtle rounded' },
       table: { class: 'w-full table-fixed' },
     }"
   >
-    <Column field="kind" header="Type" style="width: 15%">
+    <Column field="kind" header="Type" class="w-3/20">
       <template #body="{ data }">
         {{ getMutationTypeLabel(data.kind) }}
       </template>
     </Column>
-    <Column style="width: 28%">
+    <Column class="w-7/25">
       <template #header>
         <span
           v-tooltip.top="
@@ -155,7 +155,7 @@ const onValueBlur = (index: number, event: FocusEvent) => {
         </div>
       </template>
     </Column>
-    <Column style="width: 40%">
+    <Column class="w-2/5">
       <template #header>
         <span
           v-tooltip.top="'Supports {{ VAR_NAME }} for environment variables'"
@@ -184,7 +184,7 @@ const onValueBlur = (index: number, event: FocusEvent) => {
         </div>
       </template>
     </Column>
-    <Column style="width: 7%">
+    <Column class="w-7/100">
       <template #header>
         <span v-tooltip.top="'Use regex for pattern matching'"> Regex </span>
       </template>
@@ -198,7 +198,7 @@ const onValueBlur = (index: number, event: FocusEvent) => {
         />
       </template>
     </Column>
-    <Column header="Actions" style="width: 10%">
+    <Column header="Actions" class="w-1/10">
       <template #body="{ index }">
         <Button
           :icon="isEditing(index) ? 'fas fa-check' : 'fas fa-pencil'"
@@ -219,7 +219,7 @@ const onValueBlur = (index: number, event: FocusEvent) => {
       </template>
     </Column>
     <template #empty>
-      <div class="text-center py-4 text-surface-400">
+      <div class="text-center py-4 text-fg-muted">
         No mutations configured. Add a mutation below.
       </div>
     </template>

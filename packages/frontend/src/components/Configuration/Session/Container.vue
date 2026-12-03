@@ -119,8 +119,8 @@ watch(userProfiles, (profiles) => {
     <template #content>
       <div class="flex justify-between items-start mb-4">
         <div class="flex-1">
-          <h3 class="text-md font-semibold">Session Management</h3>
-          <p class="text-sm text-surface-400">
+          <h3 class="text-body font-bold">Session Management</h3>
+          <p class="text-caption text-fg-muted">
             Configure automatic re-authentication when a session expires.
           </p>
         </div>
@@ -137,10 +137,10 @@ watch(userProfiles, (profiles) => {
       <template v-if="selectedProfile">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <label class="text-sm font-medium">
+            <label class="text-caption font-medium">
               Enable Session Management
             </label>
-            <p class="text-sm text-surface-400">
+            <p class="text-caption text-fg-muted">
               Automatically re-authenticate when session expires
             </p>
           </div>
@@ -154,28 +154,28 @@ watch(userProfiles, (profiles) => {
         <template v-if="isEnabled">
           <div class="space-y-3 mb-3 overflow-hidden">
             <div>
-              <label class="text-sm font-medium block">
+              <label class="text-caption font-medium block">
                 Invalid Session Condition
               </label>
-              <p class="text-sm text-surface-400 mb-1">
+              <p class="text-caption text-fg-muted mb-1">
                 HTTPQL query that matches when the session is invalid
               </p>
               <InputText
                 :model-value="sessionConfig?.invalidSessionHttpql ?? ''"
                 :disabled="isPluginEnabled"
                 placeholder='e.g. res.code = 401 OR res.body.cont:"session expired"'
-                class="w-full font-mono text-sm"
+                class="w-full font-mono text-caption"
                 @blur="handleHttpqlBlur"
               />
             </div>
 
             <div>
-              <label class="text-sm font-medium block">
+              <label class="text-caption font-medium block">
                 Re-authentication Request
               </label>
-              <p class="text-sm text-surface-400 mb-1">
+              <p class="text-caption text-fg-muted mb-1">
                 Raw HTTP request to refresh the session. Supports
-                <code v-pre class="text-xs">{{ VAR_NAME }}</code> for
+                <code v-pre class="text-caption">{{ VAR_NAME }}</code> for
                 environment variables.
               </p>
               <RawHttpEditor
@@ -187,8 +187,8 @@ watch(userProfiles, (profiles) => {
 
             <div class="flex items-center justify-between gap-4">
               <div class="flex-1">
-                <label class="text-sm font-medium">TLS (HTTPS)</label>
-                <p class="text-sm text-surface-400">
+                <label class="text-caption font-medium">TLS (HTTPS)</label>
+                <p class="text-caption text-fg-muted">
                   Use HTTPS when sending the re-authentication request
                 </p>
               </div>
@@ -201,8 +201,8 @@ watch(userProfiles, (profiles) => {
 
             <div class="flex items-center justify-between gap-4">
               <div class="flex-1">
-                <label class="text-sm font-medium">Max Retries</label>
-                <p class="text-sm text-surface-400">
+                <label class="text-caption font-medium">Max Retries</label>
+                <p class="text-caption text-fg-muted">
                   Number of re-authentication attempts before giving up
                 </p>
               </div>
@@ -213,7 +213,7 @@ watch(userProfiles, (profiles) => {
                   :max="3"
                   :disabled="isPluginEnabled"
                   show-buttons
-                  :pt="{ root: { style: 'width: 100%;' } }"
+                  class="w-full"
                   @update:model-value="handleMaxRetriesUpdate"
                 />
               </div>
@@ -234,7 +234,7 @@ watch(userProfiles, (profiles) => {
         </template>
       </template>
       <template v-else>
-        <div class="text-center py-8 text-surface-400">
+        <div class="text-center py-8 text-fg-muted">
           No user profiles configured. Add a profile in the Mutations tab first.
         </div>
       </template>

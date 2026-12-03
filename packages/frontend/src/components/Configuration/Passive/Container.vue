@@ -66,16 +66,18 @@ const resendOriginalRequest = computed({
     <template #content>
       <div class="space-y-4">
         <div class="flex-1">
-          <h3 class="text-md font-semibold">Queue Settings</h3>
-          <p class="text-sm text-surface-400">
+          <h3 class="text-body font-bold">Queue Settings</h3>
+          <p class="text-caption text-fg-muted">
             Configure request queue and rate limiting settings
           </p>
         </div>
 
         <div class="flex items-center justify-between gap-4">
           <div class="flex-1">
-            <label class="text-sm font-medium">Max Concurrent Requests</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium"
+              >Max Concurrent Requests</label
+            >
+            <p class="text-caption text-fg-muted">
               Maximum number of concurrent requests
             </p>
           </div>
@@ -86,15 +88,15 @@ const resendOriginalRequest = computed({
               :max="10"
               show-buttons
               :disabled="isPluginEnabled"
-              :pt="{ root: { style: 'width: 100%;' } }"
+              class="w-full"
             />
           </div>
         </div>
 
         <div class="flex items-center justify-between gap-4">
           <div class="flex-1">
-            <label class="text-sm font-medium">Requests Per Second</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Requests Per Second</label>
+            <p class="text-caption text-fg-muted">
               Rate limit for sending requests
             </p>
           </div>
@@ -105,15 +107,17 @@ const resendOriginalRequest = computed({
               :max="100"
               show-buttons
               :disabled="isPluginEnabled"
-              :pt="{ root: { style: 'width: 100%;' } }"
+              class="w-full"
             />
           </div>
         </div>
 
         <div class="flex items-center justify-between gap-4">
           <div class="flex-1">
-            <label class="text-sm font-medium">Request Timeout (seconds)</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium"
+              >Request Timeout (seconds)</label
+            >
+            <p class="text-caption text-fg-muted">
               Timeout for individual requests
             </p>
           </div>
@@ -124,15 +128,19 @@ const resendOriginalRequest = computed({
               :max="300"
               show-buttons
               :disabled="isPluginEnabled"
-              :pt="{ root: { style: 'width: 100%;' } }"
+              class="w-full"
             />
           </div>
         </div>
 
         <div class="flex items-center justify-between gap-4">
           <div class="flex-1">
-            <label class="text-sm font-medium">Resend Original Request</label>
-            <p class="text-sm text-surface-400">Resend the original request</p>
+            <label class="text-caption font-medium"
+              >Resend Original Request</label
+            >
+            <p class="text-caption text-fg-muted">
+              Resend the original request
+            </p>
           </div>
           <div class="flex-shrink-0">
             <ToggleSwitch

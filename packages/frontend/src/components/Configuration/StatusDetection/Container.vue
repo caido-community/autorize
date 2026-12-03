@@ -50,8 +50,8 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
     <template #content>
       <div class="space-y-4">
         <div class="flex-1">
-          <h3 class="text-md font-semibold">Status Detection</h3>
-          <p class="text-sm text-surface-400">
+          <h3 class="text-body font-bold">Status Detection</h3>
+          <p class="text-caption text-fg-muted">
             Configure custom HTTPQL queries to detect authorized and
             unauthorized responses
           </p>
@@ -59,10 +59,10 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
 
         <div class="space-y-3">
           <div>
-            <label class="text-sm font-medium block">
+            <label class="text-caption font-medium block">
               Authorized Response Detection
             </label>
-            <p class="text-sm text-surface-400 mb-2">
+            <p class="text-caption text-fg-muted mb-2">
               HTTPQL query to identify when a request is authorized (access
               granted)
             </p>
@@ -70,19 +70,19 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
               v-model="authorizedHttpql"
               placeholder='resp.code.eq:200 AND resp.raw.cont:"success"'
               :disabled="isPluginEnabled"
-              class="w-full font-mono text-sm"
+              class="w-full font-mono text-caption"
             />
-            <p class="text-xs text-surface-500 mt-1">
-              Example: <code class="text-xs">resp.code.eq:200</code> or
-              <code class="text-xs">resp.raw.cont:"authenticated"</code>
+            <p class="text-caption text-fg-muted mt-1">
+              Example: <code class="text-caption">resp.code.eq:200</code> or
+              <code class="text-caption">resp.raw.cont:"authenticated"</code>
             </p>
           </div>
 
           <div>
-            <label class="text-sm font-medium block">
+            <label class="text-caption font-medium block">
               Unauthorized Response Detection
             </label>
-            <p class="text-sm text-surface-400 mb-2">
+            <p class="text-caption text-fg-muted mb-2">
               HTTPQL query to identify when a request is unauthorized (access
               denied)
             </p>
@@ -90,19 +90,21 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
               v-model="unauthorizedHttpql"
               placeholder="resp.code.eq:401 OR resp.code.eq:403"
               :disabled="isPluginEnabled"
-              class="w-full font-mono text-sm"
+              class="w-full font-mono text-caption"
             />
-            <p class="text-xs text-surface-500 mt-1">
+            <p class="text-caption text-fg-muted mt-1">
               Example:
-              <code class="text-xs">resp.code.eq:401 OR resp.code.eq:403</code>
+              <code class="text-caption"
+                >resp.code.eq:401 OR resp.code.eq:403</code
+              >
               or
-              <code class="text-xs">resp.raw.cont:"unauthorized"</code>
+              <code class="text-caption">resp.raw.cont:"unauthorized"</code>
             </p>
           </div>
         </div>
 
         <Message severity="warn" :closable="false">
-          <div class="text-sm">
+          <div class="text-caption">
             <p class="font-medium mb-1">Important Notes</p>
             <ul class="list-disc list-inside space-y-1">
               <li>

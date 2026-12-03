@@ -26,8 +26,8 @@ const panelSize = computed(() => {
         class="overflow-hidden"
       >
         <div class="h-full overflow-hidden flex flex-col">
-          <div class="bg-surface-700 px-3 py-1 flex-shrink-0">
-            <span class="text-sm font-medium text-surface-200">
+          <div class="bg-surface-hover px-3 py-1 flex-shrink-0">
+            <span class="text-caption font-medium text-fg-default">
               {{ result.kind === "Ok" ? result.type.toUpperCase() : "" }}
             </span>
           </div>

@@ -79,9 +79,8 @@ const handleDeleteSelected = async () => {
 
 <template>
   <Card
-    class="h-full"
+    class="h-full flex flex-col"
     :pt="{
-      root: { style: 'display: flex; flex-direction: column;' },
       body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
       content: { class: 'flex-1 flex flex-col overflow-hidden min-h-0' },
     }"
@@ -90,8 +89,8 @@ const handleDeleteSelected = async () => {
       <div class="p-4 flex justify-between items-center">
         <div class="flex justify-between items-start gap-8">
           <div class="flex flex-col">
-            <h2 class="text-lg font-semibold">Dashboard</h2>
-            <p class="text-sm text-gray-400">
+            <h2 class="text-heading font-bold">Dashboard</h2>
+            <p class="text-caption text-fg-muted">
               Review and analyze requests processed by Autorize along with their
               test results.
             </p>
@@ -99,28 +98,28 @@ const handleDeleteSelected = async () => {
         </div>
 
         <div class="flex items-center gap-2">
-          <div class="relative flex-1 min-w-[20em]">
+          <div class="relative flex-1 min-w-70">
             <InputText
               v-model="httpqlInput"
               placeholder='req.method.eq:"POST"'
-              class="w-full font-mono text-sm"
+              class="w-full font-mono text-caption"
               :disabled="!hasTemplates"
               @keyup.enter="handleSearch"
             />
             <i
               v-if="store.isFiltering"
-              class="fas fa-spinner fa-spin absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 text-sm pointer-events-none"
+              class="fas fa-spinner fa-spin absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted text-caption pointer-events-none"
             />
             <i
               v-else-if="httpqlInput !== ''"
-              class="fas fa-times absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 text-sm cursor-pointer hover:text-surface-200"
+              class="fas fa-times absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted text-caption cursor-pointer hover:text-fg-default"
               @click="handleClearSearch"
             />
           </div>
 
           <div
             v-if="canShowBulkActions"
-            class="flex items-center gap-2 border-r border-surface-600 pr-2"
+            class="flex items-center gap-2 border-r border-line-default pr-2"
           >
             <Button
               v-tooltip.left="'Delete selected templates'"
@@ -135,7 +134,7 @@ const handleDeleteSelected = async () => {
             <Button
               v-tooltip.left="'Export to file'"
               label="Export"
-              severity="secondary"
+              severity="contrast"
               size="small"
               icon="fas fa-download"
               outlined

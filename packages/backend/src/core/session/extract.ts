@@ -93,7 +93,14 @@ export function navigateJsonPath(
 
   if (current === null || current === undefined) return undefined;
   if (typeof current === "object") return JSON.stringify(current);
-  return String(current as string | number | boolean);
+  if (
+    typeof current === "string" ||
+    typeof current === "number" ||
+    typeof current === "boolean"
+  ) {
+    return String(current);
+  }
+  return undefined;
 }
 
 export function extractRegexCapture(

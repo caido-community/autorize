@@ -56,7 +56,7 @@ export function init(sdk: BackendSDK) {
 
       sdk.api.send("project:changed", projectID);
     } catch (error) {
-      console.error("[Autorize] Project change failed:", error);
+      sdk.console.error("[Autorize] Project change failed:", error);
     }
   });
 }
