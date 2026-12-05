@@ -54,7 +54,7 @@ const handleEnvClick = () => {
       <span v-if="part.type === 'text'">{{ part.content }}</span>
       <span
         v-else
-        class="px-1.5 py-0.5 bg-surface-500/30 text-surface-200 rounded text-xs font-mono border border-surface-500/30 hover:bg-surface-500/50 cursor-pointer transition-colors"
+        class="px-1.5 py-0.5 bg-fill-neutral/30 text-fg-default rounded text-caption font-mono border border-line-default hover:bg-fill-neutral/50 cursor-pointer transition-colors"
         @click="handleEnvClick"
       >
         {{ part.content }}

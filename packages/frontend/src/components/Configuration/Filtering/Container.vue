@@ -51,16 +51,16 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
     <template #content>
       <div class="space-y-4">
         <div class="flex-1">
-          <h3 class="text-md font-semibold">Request Filtering</h3>
-          <p class="text-sm text-surface-400">
+          <h3 class="text-body font-bold">Request Filtering</h3>
+          <p class="text-caption text-fg-muted">
             Configure which requests should be processed by passive scanning
           </p>
         </div>
 
         <div class="flex items-center justify-between">
           <div>
-            <label class="text-sm font-medium">Only In Scope</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Only In Scope</label>
+            <p class="text-caption text-fg-muted">
               Process only requests that are in scope
             </p>
           </div>
@@ -71,8 +71,8 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
         Temporary disabled due to backend sdk bug
         <div class="flex items-center justify-between gap-4">
           <div class="flex-1">
-            <label class="text-sm font-medium">Filters</label>
-            <p class="text-sm text-surface-400">
+            <label class="text-caption font-medium">Filters</label>
+            <p class="text-caption text-fg-muted">
               Apply HTTPQL filter presets to passive scanning requests
             </p>
           </div>
@@ -91,15 +91,15 @@ const isPluginEnabled = computed(() => configStore.data?.enabled ?? false);
 
         <div class="space-y-3">
           <div>
-            <label class="text-sm font-medium block">HTTPQL Filter</label>
-            <p class="text-sm text-surface-400 mb-2">
+            <label class="text-caption font-medium block">HTTPQL Filter</label>
+            <p class="text-caption text-fg-muted mb-2">
               Filter passive scanning requests using HTTPQL query language
             </p>
             <InputText
               v-model="httpqlFilter"
               placeholder='req.path.like:"/api/%"'
               :disabled="isPluginEnabled"
-              class="w-full font-mono text-sm"
+              class="w-full font-mono text-caption"
             />
           </div>
         </div>

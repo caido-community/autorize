@@ -14,7 +14,7 @@ export function generateId(): string {
 export function debugLog(message: string, ...args: unknown[]): void {
   const config = configStore.getConfig();
   if (config.debug) {
-    console.log(`[Autorize Debug] ${message}`, ...args);
+    requireSDK().console.log(`[Autorize Debug] ${message}`, ...args);
   }
 }
 

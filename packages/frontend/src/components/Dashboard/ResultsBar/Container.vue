@@ -87,7 +87,7 @@ const onSelectButtonMouseDown = (event: MouseEvent) => {
 <template>
   <Card
     v-if="selectedTemplate !== undefined"
-    :pt="{ body: { style: 'padding: 0.35rem' } }"
+    :pt="{ body: { class: 'p-1.25' } }"
   >
     <template #content>
       <div class="flex gap-2 items-center w-full">
@@ -105,5 +105,3 @@ const onSelectButtonMouseDown = (event: MouseEvent) => {
     </template>
   </Card>
 </template>
-
-<style scoped></style>

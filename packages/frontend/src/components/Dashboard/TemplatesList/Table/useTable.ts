@@ -6,11 +6,16 @@ import { useConfigStore } from "@/stores/config";
 import { useTemplatesStore } from "@/stores/templates";
 
 const ACCESS_STATE_COLORS = {
-  unauthorized: "rgba(185, 28, 28, 0.6)",
-  authorized: "rgba(15, 110, 50, 0.6)",
-  uncertain: "rgba(217, 119, 6, 0.6)",
-  expired: "rgba(147, 51, 234, 0.6)",
-  reAuthing: "rgba(59, 130, 246, 0.6)",
+  unauthorized:
+    "color-mix(in srgb, var(--color-fill-danger-strong) 60%, transparent)",
+  authorized:
+    "color-mix(in srgb, var(--color-fill-success-strong) 60%, transparent)",
+  uncertain:
+    "color-mix(in srgb, var(--color-fill-warn-strong) 60%, transparent)",
+  expired:
+    "color-mix(in srgb, var(--color-category-violet-line) 60%, transparent)",
+  reAuthing:
+    "color-mix(in srgb, var(--color-fill-info-strong) 60%, transparent)",
 } as const;
 
 export const useTable = () => {
@@ -152,10 +157,10 @@ export const useTable = () => {
   const getStatusCodeColor = (code: number | undefined) => {
     if (code === undefined) return undefined;
 
-    if (code >= 200 && code < 300) return "#10b981";
-    if (code >= 300 && code < 400) return "#3b82f6";
-    if (code >= 400 && code < 500) return "#f59e0b";
-    if (code >= 500) return "#ef4444";
+    if (code >= 200 && code < 300) return "var(--color-fg-success)";
+    if (code >= 300 && code < 400) return "var(--color-fg-info)";
+    if (code >= 400 && code < 500) return "var(--color-fg-warn)";
+    if (code >= 500) return "var(--color-fg-danger)";
     return undefined;
   };
 

@@ -24,7 +24,7 @@ export const useConfigStore = defineStore("config", () => {
         data.value = result.value;
         break;
       case "Error":
-        console.error(result.error);
+        sdk.log.error(result.error);
         sdk.window.showToast(
           "[Autorize] Failed to fetch config: " + result.error,
           {
@@ -46,7 +46,7 @@ export const useConfigStore = defineStore("config", () => {
         }
         return true;
       case "Error":
-        console.error(result.error);
+        sdk.log.error(result.error);
         sdk.window.showToast(
           "[Autorize] Failed to update config: " + result.error,
           {

@@ -18,8 +18,8 @@ const { newMutation, canAddMutation, handleAdd, isPluginEnabled } =
 </script>
 
 <template>
-  <div class="border border-surface-700 rounded p-4 space-y-3">
-    <h4 class="text-sm font-semibold">Add Mutation</h4>
+  <div class="border border-line-subtle rounded p-4 space-y-3">
+    <h4 class="text-caption font-bold">Add Mutation</h4>
     <div class="flex gap-3 items-center">
       <Select
         v-model="newMutation.kind"
@@ -79,7 +79,7 @@ const { newMutation, canAddMutation, handleAdd, isPluginEnabled } =
           :disabled="isPluginEnabled"
           binary
         />
-        <label class="text-sm">Regex</label>
+        <label class="text-caption">Regex</label>
       </div>
       <Button
         icon="fas fa-plus"

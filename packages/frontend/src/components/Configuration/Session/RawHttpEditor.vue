@@ -29,9 +29,9 @@ let internalUpdate = false;
 const theme = EditorView.theme({
   "&": {
     fontSize: "12px",
-    border: "1px solid var(--p-surface-700)",
+    border: "1px solid var(--color-line-subtle)",
     borderRadius: "6px",
-    backgroundColor: "var(--p-surface-900)",
+    backgroundColor: "var(--color-surface-page)",
   },
   "&.cm-focused": {
     outline: "none",
@@ -39,36 +39,38 @@ const theme = EditorView.theme({
   ".cm-content": {
     fontFamily: "'SF Mono', 'Fira Code', 'Consolas', monospace",
     padding: "8px 0",
-    caretColor: "#e4e4ef",
-    color: "#e4e4ef",
+    caretColor: "var(--color-fg-strong)",
+    color: "var(--color-fg-strong)",
   },
   ".cm-line": {
     padding: "0 8px",
   },
   ".cm-gutters": {
-    backgroundColor: "var(--p-surface-800)",
-    color: "var(--p-surface-400)",
+    backgroundColor: "var(--color-surface-raised)",
+    color: "var(--color-fg-muted)",
     border: "none",
     borderRadius: "6px 0 0 6px",
   },
   ".cm-activeLineGutter": {
-    backgroundColor: "var(--p-surface-700)",
+    backgroundColor: "var(--color-surface-hover)",
   },
   ".cm-activeLine": {
-    backgroundColor: "rgba(255, 255, 255, 0.03)",
+    backgroundColor:
+      "color-mix(in srgb, var(--color-fg-strong) 3%, transparent)",
   },
   ".cm-cursor": {
-    borderLeftColor: "#e4e4ef",
+    borderLeftColor: "var(--color-fg-strong)",
   },
   ".cm-selectionBackground": {
-    backgroundColor: "rgba(100, 130, 255, 0.25) !important",
+    backgroundColor:
+      "color-mix(in srgb, var(--color-fill-info) 25%, transparent) !important",
   },
   ".cm-env-var": {
     backgroundColor:
-      "color-mix(in srgb, var(--p-surface-500) 30%, transparent)",
-    color: "var(--p-surface-200)",
+      "color-mix(in srgb, var(--color-fill-neutral) 30%, transparent)",
+    color: "var(--color-fg-default)",
     border:
-      "1px solid color-mix(in srgb, var(--p-surface-500) 30%, transparent)",
+      "1px solid color-mix(in srgb, var(--color-fill-neutral) 30%, transparent)",
     borderRadius: "3px",
     padding: "0 3px",
   },
@@ -158,17 +160,8 @@ watch(
 </script>
 
 <template>
-  <div ref="container" class="raw-http-editor" />
+  <div
+    ref="container"
+    class="min-h-45 max-h-75 overflow-auto [&_.cm-editor]:min-h-45"
+  />
 </template>
-
-<style scoped>
-.raw-http-editor {
-  min-height: 180px;
-  max-height: 300px;
-  overflow: auto;
-}
-
-.raw-http-editor :deep(.cm-editor) {
-  min-height: 180px;
-}
-</style>
