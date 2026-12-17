@@ -1,7 +1,6 @@
 import { type APIResult } from "shared";
 
 import { type BackendSDK } from "../types";
-import { Uint8ArrayToString } from "../utils";
 
 export const getRequestResponse = async (
   sdk: BackendSDK,
@@ -34,7 +33,7 @@ export const getRequestResponse = async (
     value: {
       request: {
         id: request.getId(),
-        raw: Uint8ArrayToString(request.toSpecRaw().getRaw()),
+        raw: request.getRaw().toText(),
       },
       response: {
         id: response.getId(),
