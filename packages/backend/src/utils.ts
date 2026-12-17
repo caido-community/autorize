@@ -1,5 +1,7 @@
 import { createHash } from "crypto";
 
+import { HttpForge } from "ts-http-forge";
+
 import { requireSDK } from "./sdk";
 import { configStore } from "./stores/config";
 
@@ -35,6 +37,53 @@ export function Uint8ArrayToString(data: Uint8Array): string {
     output += String.fromCharCode(...data.subarray(i, i + chunkSize));
   }
   return output;
+}
+
+/**
+ * Removes headers from a raw request. Only the head is rewritten: the body
+ * bytes are copied as they are, since the request is not always valid UTF-8.
+ */
+export function removeRawHeaders(
+  raw: Uint8Array,
+  headers: string[],
+): Uint8Array {
+  const bodyStart = findBodyStart(raw);
+
+  let forge = HttpForge.create(Uint8ArrayToString(raw.subarray(0, bodyStart)));
+  for (const header of headers) {
+    forge = forge.removeHeader(header);
+  }
+  const head = forge.build();
+
+  const result = new Uint8Array(head.length + raw.length - bodyStart);
+  for (let i = 0; i < head.length; i++) {
+    result[i] = head.charCodeAt(i);
+  }
+  result.set(raw.subarray(bodyStart), head.length);
+  return result;
+}
+
+function findBodyStart(raw: Uint8Array): number {
+  const lf = 0x0a;
+  const cr = 0x0d;
+  for (let i = 0; i < raw.length - 1; i++) {
+    if (raw[i] !== lf) continue;
+    if (raw[i + 1] === lf) return i + 2;
+    if (raw[i + 1] === cr && raw[i + 2] === lf) return i + 3;
+  }
+  return raw.length;
+}
+
+export function utf8ByteLength(text: string): number {
+  let length = 0;
+  for (const char of text) {
+    const codePoint = char.codePointAt(0) ?? 0;
+    if (codePoint < 0x80) length += 1;
+    else if (codePoint < 0x800) length += 2;
+    else if (codePoint < 0x10000) length += 3;
+    else length += 4;
+  }
+  return length;
 }
 
 /*
