@@ -10,7 +10,7 @@ import { HttpForge } from "ts-http-forge";
 
 import { requireSDK } from "../sdk";
 import { configStore } from "../stores/config";
-import { resolveEnvVariables } from "../utils";
+import { resolveEnvVariables, utf8ByteLength } from "../utils";
 
 import { determineAccessState } from "./comparasion";
 import { requestGate } from "./requests-gate";
@@ -342,7 +342,7 @@ function applyProfileMutation(forge: HttpForge, mutation: ProfileMutation) {
       const body = newRaw.slice(newRaw.indexOf("\r\n\r\n") + 4);
       return HttpForge.create(newRaw).setHeader(
         "Content-Length",
-        body.length.toString(),
+        utf8ByteLength(body).toString(),
       );
     }
   }
@@ -393,7 +393,7 @@ function applyMutation(forge: HttpForge, mutation: Mutation) {
       const body = newRaw.slice(newRaw.indexOf("\r\n\r\n") + 4);
       return HttpForge.create(newRaw).setHeader(
         "Content-Length",
-        body.length.toString(),
+        utf8ByteLength(body).toString(),
       );
     }
   }
