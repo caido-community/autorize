@@ -1,11 +1,10 @@
 import { type RequestResponse, type RequestSpecRaw } from "caido:utils";
 import PQueue from "p-queue";
 import { type APIResult } from "shared";
-import { HttpForge } from "ts-http-forge";
 
 import { requireSDK } from "../sdk";
 import { configStore } from "../stores/config";
-import { debugLog, Uint8ArrayToString } from "../utils";
+import { debugLog, removeRawHeaders } from "../utils";
 
 class RequestGate {
   private queue: PQueue;
@@ -41,17 +40,12 @@ class RequestGate {
   }
 
   wrapSend(request: RequestSpecRaw): Promise<APIResult<RequestResponse>> {
-    const headersToRemove = ["If-None-Match", "If-Modified-Since"];
-    const raw = Uint8ArrayToString(request.getRaw());
-
-    let forge = HttpForge.create(raw);
-
-    for (const header of headersToRemove) {
-      forge = forge.removeHeader(header);
-    }
-
-    const modifiedRaw = forge.build();
-    request.setRaw(modifiedRaw);
+    request.setRaw(
+      removeRawHeaders(request.getRaw(), [
+        "If-None-Match",
+        "If-Modified-Since",
+      ]),
+    );
 
     debugLog(`Queueing request to send via request gate`);
     return this.add(() => sendRequest(request));

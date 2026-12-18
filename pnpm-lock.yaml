@@ -51,8 +51,8 @@ importers:
         specifier: workspace:@caido-community/autorize@*
         version: link:../shared
       ts-http-forge:
-        specifier: 0.1.4
-        version: 0.1.4
+        specifier: 0.2.1
+        version: 0.2.1
     devDependencies:
       '@caido/sdk-backend':
         specifier: 0.56.0
@@ -3363,8 +3363,8 @@ packages:
     peerDependencies:
       typescript: '>=4.8.4'
 
-  ts-http-forge@0.1.4:
-    resolution: {integrity: sha512-87gYivgFogz2aVDmN86xVCWyc0haq6E46ZgsFhePV/x34ZSvzwN3lGkqaGMaOh8IZ2E1ojW6CpcIKkV5cJNeXQ==}
+  ts-http-forge@0.2.1:
+    resolution: {integrity: sha512-JhUszC0JQL5XeVSlHFJiRZL2/hRw9KkRhJX6NHsMrdsCeYatY6W8HWHyzSm4hUcsddSmHqGiIesiQsQCFFCtdA==}
 
   ts-interface-checker@0.1.13:
     resolution: {integrity: sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==}
@@ -7144,7 +7144,7 @@ snapshots:
     dependencies:
       typescript: 5.5.4
 
-  ts-http-forge@0.1.4:
+  ts-http-forge@0.2.1:
     dependencies:
       cookie-es: 2.0.0
 

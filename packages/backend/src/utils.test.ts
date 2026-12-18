@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 import {
   generateId,
   hashString,
+  removeRawHeaders,
   stringSimilarity,
   Uint8ArrayToString,
+  utf8ByteLength,
 } from "./utils";
 
 describe("hashString", () => {
@@ -67,6 +69,75 @@ describe("Uint8ArrayToString", () => {
     const result = Uint8ArrayToString(data);
     expect(result).toHaveLength(512);
     expect(result).toBe("A".repeat(512));
+  });
+});
+
+describe("removeRawHeaders", () => {
+  const encoder = new TextEncoder();
+  const concat = (...parts: Uint8Array[]) =>
+    new Uint8Array(parts.flatMap((part) => [...part]));
+
+  it("keeps a UTF-8 body byte for byte", () => {
+    const body = encoder.encode('{"name":"Énergie café"}');
+    const raw = concat(
+      encoder.encode(
+        "POST / HTTP/1.1\r\nHost: example.com\r\nIf-None-Match: abc\r\nContent-Length: 25\r\n\r\n",
+      ),
+      body,
+    );
+
+    const result = removeRawHeaders(raw, ["If-None-Match"]);
+
+    expect(result).toEqual(
+      concat(
+        encoder.encode(
+          "POST / HTTP/1.1\r\nHost: example.com\r\nContent-Length: 25\r\n\r\n",
+        ),
+        body,
+      ),
+    );
+  });
+
+  it("keeps a body that is not valid UTF-8", () => {
+    const body = new Uint8Array([0xff, 0x00, 0xc3, 0x0a, 0x0d]);
+    const raw = concat(
+      encoder.encode("POST / HTTP/1.1\r\nIf-Modified-Since: x\r\n\r\n"),
+      body,
+    );
+
+    const result = removeRawHeaders(raw, ["If-Modified-Since"]);
+
+    expect(result).toEqual(
+      concat(encoder.encode("POST / HTTP/1.1\r\n\r\n"), body),
+    );
+  });
+
+  it("keeps non-ASCII header bytes", () => {
+    const raw = new Uint8Array([
+      ...encoder.encode("GET / HTTP/1.1\r\nX-Name: "),
+      0xc3,
+      0xa9,
+      ...encoder.encode("\r\nIf-None-Match: abc\r\n\r\n"),
+    ]);
+
+    const result = removeRawHeaders(raw, ["If-None-Match"]);
+
+    expect(result).toEqual(
+      new Uint8Array([
+        ...encoder.encode("GET / HTTP/1.1\r\nX-Name: "),
+        0xc3,
+        0xa9,
+        ...encoder.encode("\r\n\r\n"),
+      ]),
+    );
+  });
+});
+
+describe("utf8ByteLength", () => {
+  it("counts bytes, not characters", () => {
+    expect(utf8ByteLength("abc")).toBe(3);
+    expect(utf8ByteLength('{"name":"Énergie café"}')).toBe(25);
+    expect(utf8ByteLength("’😀")).toBe(7);
   });
 });
 
